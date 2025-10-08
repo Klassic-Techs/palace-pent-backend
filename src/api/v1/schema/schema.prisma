@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum FeedCategory {
+  PREACHINGS
+  CHURCH
+  PHROPHECY
+  TEACHINGS
+  SONGMINSTRATIONS
+  TESTIMONY
+  OTHERS
+}
+
+
+
+model Gallery {
+    id                String       @id @default(auto()) @map("_id") @db.ObjectId
+    title         String
+    imageUrl   String
+}
+
+
+model events {
+  id                String       @id @default(auto()) @map("_id") @db.ObjectId
+  title       String                               // Dart String
+  description String?                              // nullable
+  date        DateTime                             // Dart DateTime (date portion used)
+
+  timeMinutes Int?                                 // nullable -> TimeOfDay -> hour*60 + minute
+
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+}
+
+model Feed {
+  id                String       @id @default(auto()) @map("_id") @db.ObjectId
+  title             String
+  description       String
+  youtubeURL        String
+  thumbnailImageURL String
+  category          FeedCategory
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model AppData {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  headerImage  String
+  streamURL    String
+  aboutChurch  String?
+  contactEmail String?
+  phoneNumber  String?
+  updatedAt    DateTime @updatedAt
+}
+
+model Devotional {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  scripture String
+  content   String
+  author    String?
+  date      DateTime @default(now())
+}

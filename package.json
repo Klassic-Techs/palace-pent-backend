@@ -1,0 +1,46 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "src/api/v1/index.js",
+  "proxy": "http://localhost:5173",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/api/v1/index.js",
+    "dev": "nodemon src/api/v1/index.js",
+    "prisma:generate": "npx prisma generate --schema=./src/api/v1/schema/schema.prisma",
+    "prisma:push": "npx prisma db push --schema=./src/api/v1/schema/schema.prisma",
+    "prisma:studio": "npx prisma studio --schema=./src/api/v1/schema/schema.prisma --port=10132",
+    "prisma:format": "npx prisma format --schema=./src/api/v1/schema/schema.prisma",
+    "postinstall": "npm run prisma:generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "axios": "^1.7.9",
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^1.41.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-async-handler": "^1.2.0",
+    "express-useragent": "^1.0.15",
+    "firebase-admin": "^13.4.0",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.16.1",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "node-catbox": "^3.4.0",
+    "nodemailer": "^7.0.6",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "prisma": "^6.16.2"
+  }
+}
